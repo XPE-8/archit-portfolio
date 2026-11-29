@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archit Choudhary — CS & Technology Portfolio</title>
+  <meta name="description" content="Interactive scrapbook portfolio of Archit Choudhary — Computer Science, Systems & Compilers, Agentic AI, Competitive Math, and Global Peer Teaching." />
+
+  <!-- Google Fonts: Courier Prime (typewriter) + Caveat (whimsical hand-lettered) + Sacramento (monogram) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Sacramento&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Scrapbook Styles -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen relative">
+
+  <!-- Preloader Curtain -->
+  <div id="preloader" aria-hidden="true">
+    <div class="text-center">
+      <div class="font-script text-6xl text-black leading-none mb-1">AC.</div>
+      <div id="preloader-text" class="text-xs font-bold lowercase tracking-tight text-black">opening archit’s room...</div>
+    </div>
+    <div class="preloader-bar-track">
+      <div id="preloader-fill" class="preloader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <div class="sticky top-0 z-50">
+    <!-- Main 3-Column Header -->
+    <header class="or-header h-16 px-4 sm:px-8 flex items-center justify-between">
+      <!-- Left: Hamburger -->
+      <button id="drawer-open-btn" aria-label="Open navigation menu" class="p-2 -ml-2 hover:opacity-65 transition">
+        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+
+      <!-- Center: Hand-Drawn Calligraphic AC. Monogram -->
+      <a href="#room-hero" class="font-script text-4xl sm:text-5xl text-black leading-none pt-1 hover:scale-105 transition-transform" title="Archit Choudhary">
+        AC
+      </a>
+
+      <!-- Right: Search (⌘K) & Contact -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button id="cmd-trigger-btn" aria-label="Search & Quick Jump" class="p-1.5 hover:opacity-65 transition flex items-center gap-1" title="Quick Search (Ctrl+K)">
+          <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+          </svg>
+          <span class="hidden sm:inline text-[11px] font-bold border border-black rounded px-1.5 py-0.5 bg-[#FFFDF8]">⌘K</span>
+        </button>
+        <a href="#contact" aria-label="Contact Archit" class="p-1.5 hover:opacity-65 transition">
+          <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <!-- ==================== SLIDE-OUT NAVIGATION DRAWER ==================== -->
+  <div id="nav-drawer" class="drawer-backdrop" aria-hidden="true">
+    <nav class="drawer-panel flex flex-col justify-between p-6" aria-label="Main Menu">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-black">
+          <span class="font-script text-4xl text-black">AC</span>
+          <button id="drawer-close-btn" aria-label="Close navigation menu" class="text-xl font-bold px-2 py-1 hover:opacity-65">✕</button>
+        </div>
+        <ul class="divide-y divide-black text-base font-bold lowercase">
+          <li><a href="#room-hero" class="drawer-link flex items-center justify-between py-4 hover:pl-2 transition-all"><span>01 / archit’s room</span><span>→</span></a></li>
+          <li><a href="#about" class="drawer-link flex items-center justify-between py-4 hover:pl-2 transition-all"><span>02 / about & story</span><span>→</span></a></li>
+          <li><a href="#competitions" class="drawer-link flex items-center justify-between py-4 hover:pl-2 transition-all"><span>03 / competitions & proofs</span><span>→</span></a></li>
+          <li><a href="#projects" class="drawer-link flex items-center justify-between py-4 hover:pl-2 transition-all"><span>04 / selected projects</span><span>→</span></a></li>
+          <li><a href="#skills" class="drawer-link flex items-center justify-between py-4 hover:pl-2 transition-all"><span>05 / skills & teaching</span><span>→</span></a></li>
+          <li><a href="#contact" class="drawer-link flex items-center justify-between py-4 hover:pl-2 transition-all"><span>06 / get in touch</span><span>→</span></a></li>
+        </ul>
+      </div>
+
+      <div class="pt-6 border-t border-black text-xs space-y-2">
+        <div class="font-bold lowercase">architchoudhary099@gmail.com</div>
+        <div class="flex gap-3 underline">
+          <a href="https://github.com/XPE-8" target="_blank" rel="noopener">github</a>
+          <a href="https://in.linkedin.com/in/archit-choudharyy099" target="_blank" rel="noopener">linkedin</a>
+          <a href="https://www.instagram.com/archit.choudhary_/" target="_blank" rel="noopener">instagram</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== 01 / INTERACTIVE BESPOKE ROOM HERO ==================== -->
+  <section id="room-hero" class="room-stage relative">
+    <div class="room-wall-trim"></div>
+    <div class="room-floor-lines"></div>
+
+    <!-- Subtle Hint Banner at Top-Left of Room -->
+    <div class="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-8 pt-5 flex flex-wrap items-center justify-between gap-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFDF8] border border-black text-[11px] font-bold shadow-[2px_2px_0px_#000]">
+        <span class="w-2 h-2 rounded-full bg-[#e11d48] animate-ping"></span>
+        <span>click objects in my room to explore!</span>
+      </div>
+      <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B4D4F7] border border-black text-[11px] font-bold">
+        <span>✨ hint: check the dashed wall panel</span>
+      </div>
+    </div>
+
+    <!-- Interactive Room Objects Grid (Responsive Spatial Layout) -->
+    <div class="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-8 pt-6 pb-10">
+
+      <!-- TOP ROW (Wall Objects: Certificate Poster, Window, Calendar, Secret Wall Panel) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 items-start mb-10 sm:mb-14">
+
+        <!-- 1. Competitions Framed Poster (Washi-taped) -->
+        <a href="#competitions" class="room-object mx-auto block text-left focus:outline-none" aria-label="View Competitions & Honors">
+          <span class="room-tooltip">competitions & proofs</span>
+          <div class="relative bg-[#FFFDF8] border-2 border-black p-3 w-40 sm:w-44 shadow-[4px_4px_0px_#000] -rotate-2 anim-rock">
+            <div class="w-12 h-4 bg-[#B4D4F7] border border-black/40 absolute -top-2.5 left-1/2 -translate-x-1/2 rotate-2"></div>
+            <div class="text-[9px] font-bold uppercase tracking-wider text-center border-b border-black pb-1 mb-1.5">honors • verified</div>
+            <div class="font-hand text-2xl font-bold text-center leading-tight">Competitions</div>
+            <div class="text-[10px] text-center font-bold mt-1 bg-[#B4D4F7] border border-black rounded-full py-0.5">5 distinctions →</div>
+          </div>
+        </a>
+
+        <!-- 2. Starry Math Window -->
+        <a href="#about" class="room-object mx-auto block focus:outline-none">
+          <span class="room-tooltip">about archit • fall 2027</span>
+          <div class="w-40 sm:w-48 h-36 bg-[#0F172A] border-2 border-black rounded-t-full p-2 shadow-[4px_4px_0px_#000] relative overflow-hidden">
+            <div class="w-full h-full border border-[#B4D4F7]/50 rounded-t-full relative flex flex-col items-center justify-center text-[#B4D4F7]">
+              <!-- Window Mullions -->
+              <div class="absolute inset-y-0 left-1/2 w-[1.5px] bg-[#FFFDF8]/70"></div>
+              <div class="absolute inset-x-0 top-1/2 h-[1.5px] bg-[#FFFDF8]/70"></div>
+              <span class="text-xs font-bold tracking-widest animate-pulse">✦ ✧ ★</span>
+              <span class="font-hand text-lg text-white mt-1">fall 2027</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. Wall Calendar -->
+        <a href="#competitions" class="room-object mx-auto block focus:outline-none">
+          <span class="room-tooltip">competitions & honors</span>
+          <div class="bg-white border-2 border-black w-36 sm:w-40 p-2.5 shadow-[4px_4px_0px_#000] rotate-2 anim-float">
+            <div class="bg-[#B4D4F7] border border-black text-[10px] font-bold text-center py-0.5 mb-2">GAP YEAR • 2026</div>
+            <div class="grid grid-cols-4 gap-1 text-[9px] text-center font-bold">
+              <span>1</span><span>2</span><span class="rounded-full border border-[#e11d48] text-[#e11d48]">3</span><span>4</span>
+              <span>5</span><span>6</span><span>7</span><span>8</span>
+            </div>
+            <div class="font-hand text-base text-center mt-1.5 text-black">cs in america!</div>
+          </div>
+        </a>
+
+        <!-- 4. HIDDEN SECRET WALL PANEL EASTER EGG (Exact Olivia Rodrigo Tribute!) -->
+        <div class="flex justify-center">
+          <button id="secret-wall-btn" class="room-object secret-panel relative w-32 h-32 border-2 border-dashed border-[#e11d48] bg-[#0F172A] p-2 text-left focus:outline-none" aria-label="Open hidden wall panel">
+            <span class="room-tooltip">open hidden wall panel</span>
+            <!-- Revealed Inside Content -->
+            <div class="w-full h-full flex flex-col items-center justify-center text-center text-[#B4D4F7]">
+              <div class="text-2xl mb-1 animate-pulse">🫀</div>
+              <div class="font-hand text-sm leading-tight text-white">chess • theater<br/>math • code</div>
+            </div>
+            <!-- Peeling Wallpaper Flap -->
+            <div class="secret-flap absolute inset-0 bg-[#e6f1fe] border border-black flex flex-col items-center justify-center p-2">
+              <span class="text-[10px] font-bold text-[#e11d48] text-center leading-tight">psst...<br/>tap me!</span>
+            </div>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM ROW (Floor & Desk Objects: Vinyl/Books Stack, Interactive Code Laptop, Polaroid Bio) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 items-end max-w-4xl mx-auto">
+
+        <!-- 5. Vinyl & Research Books Stack -->
+        <a href="#projects" class="room-object mx-auto block focus:outline-none">
+          <span class="room-tooltip">selected projects (eli5)</span>
+          <div class="relative w-40 flex flex-col items-center">
+            <!-- Vinyl Record peeking out -->
+            <div class="w-24 h-24 rounded-full bg-black border-2 border-black flex items-center justify-center -mb-12 shadow-md">
+              <div class="w-8 h-8 rounded-full bg-[#B4D4F7] border border-black flex items-center justify-center text-[8px] font-bold">AI</div>
+            </div>
+            <!-- Stacked Books -->
+            <div class="w-36 h-7 bg-[#B4D4F7] border-2 border-black rounded-sm flex items-center px-2 text-[9px] font-bold shadow-[3px_3px_0px_#000]">c compiler</div>
+            <div class="w-40 h-7 bg-[#FFFDF8] border-2 border-black rounded-sm flex items-center px-2 text-[9px] font-bold shadow-[3px_3px_0px_#000] -mt-0.5">search engine</div>
+            <div class="w-38 h-7 bg-[#000000] text-[#B4D4F7] border-2 border-black rounded-sm flex items-center px-2 text-[9px] font-bold shadow-[3px_3px_0px_#000] -mt-0.5">ai agents</div>
+          </div>
+        </a>
+
+        <!-- 6. Sky-Blue Clamshell Laptop (Runs live random terminal code on click!) -->
+        <button id="room-laptop-btn" class="room-object mx-auto text-left focus:outline-none" aria-label="Run random code on laptop">
+          <span class="room-tooltip">click to run random code!</span>
+          <div class="w-48 sm:w-52">
+            <!-- Screen -->
+            <div class="bg-[#0F172A] border-2 border-black rounded-t-xl p-2.5 h-32 flex flex-col justify-between shadow-[3px_3px_0px_#000] overflow-hidden">
+              <div class="flex items-center justify-between">
+                <div class="flex gap-1">
+                  <span class="w-2 h-2 rounded-full bg-[#e11d48]"></span>
+                  <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+                  <span class="w-2 h-2 rounded-full bg-[#B4D4F7]"></span>
+                </div>
+                <span class="text-[8px] text-slate-400 font-bold">bash</span>
+              </div>
+              <div id="laptop-terminal" class="text-[10px] text-[#B4D4F7] leading-snug font-mono space-y-0.5">
+                <div>$ gcc main.c -o app</div>
+                <div class="text-emerald-300">&gt; ast built ✓</div>
+                <div>&gt; x86-64 ready <span class="anim-blink">█</span></div>
+              </div>
+            </div>
+            <!-- Base -->
+            <div class="h-4 bg-[#B4D4F7] border-2 border-t-0 border-black rounded-b-xl shadow-[4px_4px_0px_#000]"></div>
+          </div>
+        </button>
+
+        <!-- 7. Polaroid Scrapbook Card ("Hi, I'm Archit!") -->
+        <a href="#about" class="room-object mx-auto block focus:outline-none">
+          <span class="room-tooltip">read my story</span>
+          <div class="bg-white border-2 border-black p-2.5 pb-4 w-40 sm:w-44 shadow-[5px_5px_0px_#000] -rotate-2">
+            <div class="bg-[#B4D4F7] border border-black h-24 flex flex-col items-center justify-center p-2 text-center">
+              <div class="font-script text-3xl text-black leading-none">Archit</div>
+              <div class="text-[9px] font-bold uppercase mt-1">cs • math • ai</div>
+            </div>
+            <div class="font-hand text-xl font-bold text-center mt-2 leading-none">hi, i’m archit! ♡</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Stitched Dashed Divider -->
+  <div class="stitched-divider"></div>
+
+  <!-- ==================== MAIN SCRAPBOOK PORTFOLIO SECTIONS ==================== -->
+  <main class="max-w-[1080px] mx-auto px-5 sm:px-8">
+
+    <!-- ==================== 02 / ABOUT & STORY ==================== -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="zine-card p-7 sm:p-10 relative">
+        <div class="washi-tape"></div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="dashed-pill">cs • technology</span>
+          <span class="dashed-pill bg-[#FFFDF8]">gap year • fall 2027</span>
+        </div>
+
+        <p class="font-hand text-2xl sm:text-3xl text-[#000000] mb-1">hi, i’m</p>
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight lowercase mb-6">
+          <span class="text-black">archit</span>
+          <span class="font-hand text-5xl sm:text-7xl bg-[#B4D4F7] px-3 py-0.5 rounded-xl border border-black inline-block -rotate-1">choudhary</span>
+        </h1>
+
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-[#262626] max-w-3xl mb-8">
+          <p>
+            Right now, I am taking a gap year where I plan on preparing myself for my studies in
+            <strong class="underline decoration-[#B4D4F7] decoration-4 underline-offset-4">Computer Science in America starting Fall 2027</strong>.
+            My activities during my free time involve coding, solving difficult math equations, developing various projects, and broadening my knowledge in technology.
+          </p>
+          <p class="text-[#525252]">
+            Other than studying, I love playing chess, engaging in theater, and engaging in any sort of activity that makes me use my brain differently.
+          </p>
+        </div>
+
+        <!-- Social & CTA Row -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#projects" class="btn-zine-sky px-6 py-3 text-xs sm:text-sm inline-flex items-center gap-2">
+            <span>explore projects</span>
+            <span>→</span>
+          </a>
+          <a href="#competitions" class="btn-zine-black px-6 py-3 text-xs sm:text-sm inline-flex items-center gap-2">
+            <span>competitions & proofs</span>
+          </a>
+          <div class="flex items-center gap-2 sm:ml-auto">
+            <a href="https://github.com/XPE-8" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-black bg-white text-xs font-bold hover:bg-[#B4D4F7] transition">github ↗</a>
+            <a href="https://in.linkedin.com/in/archit-choudharyy099" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-black bg-white text-xs font-bold hover:bg-[#B4D4F7] transition">linkedin ↗</a>
+            <a href="https://www.instagram.com/archit.choudhary_/" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-black bg-white text-xs font-bold hover:bg-[#B4D4F7] transition">instagram ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stitched-divider"></div>
+
+    <!-- ==================== 03 / COMPETITIONS & DISTINCTIONS ==================== -->
+    <section id="competitions" class="py-16 sm:py-24">
+      <div class="reveal-header mb-10">
+        <span class="dashed-pill mb-3">02 / honors • verified credentials</span>
+        <h2 class="text-3xl sm:text-5xl font-bold lowercase tracking-tight mb-2">
+          competitions & <span class="font-hand text-4xl sm:text-6xl underline decoration-[#B4D4F7] decoration-4">distinctions</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#525252] max-w-2xl">
+          Recognitions in competitive mathematics, computer science, and artificial intelligence. Tap <strong>view proof</strong> to inspect official certificates.
+        </p>
+      </div>
+
+      <div id="competitions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by js/main.js -->
+      </div>
+    </section>
+
+    <div class="stitched-divider"></div>
+
+    <!-- ==================== 04 / SELECTED PROJECTS ==================== -->
+    <section id="projects" class="py-16 sm:py-24">
+      <div class="reveal-header flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+        <div>
+          <span class="dashed-pill mb-3">03 / systems • ai • search</span>
+          <h2 class="text-3xl sm:text-5xl font-bold lowercase tracking-tight mb-2">
+            selected <span class="font-hand text-4xl sm:text-6xl underline decoration-[#B4D4F7] decoration-4">projects</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-[#525252] max-w-xl">
+            Tap any project card to open a super simple breakdown (<strong>“explain like i’m 5”</strong>) along with technical architecture and source links.
+          </p>
+        </div>
+
+        <div id="project-filters" class="flex flex-wrap gap-2">
+          <button class="filter-pill active" data-filter="all">all</button>
+          <button class="filter-pill" data-filter="systems">systems</button>
+          <button class="filter-pill" data-filter="ai">ai</button>
+          <button class="filter-pill" data-filter="search">search</button>
+          <button class="filter-pill" data-filter="hackathon">hackathon</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by js/main.js -->
+      </div>
+    </section>
+
+    <div class="stitched-divider"></div>
+
+    <!-- ==================== 05 / SKILLS & TEACHING ==================== -->
+    <section id="skills" class="py-16 sm:py-24">
+      <div class="reveal-header mb-10">
+        <span class="dashed-pill mb-3">04 / stack • ai/ml • cloud • teaching</span>
+        <h2 class="text-3xl sm:text-5xl font-bold lowercase tracking-tight mb-2">
+          skills & <span class="font-hand text-4xl sm:text-6xl underline decoration-[#B4D4F7] decoration-4">teaching</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#525252] max-w-2xl">
+          Full-spectrum engineering stack across systems, agentic AI, data pipelines, cloud infrastructure, and global peer teaching.
+        </p>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+        <!-- Populated by js/main.js -->
+      </div>
+
+      <!-- Schoolhouse.world Teaching Scrapbook Card -->
+      <div class="zine-card zine-card-sky p-7 sm:p-9 relative">
+        <div class="washi-tape"></div>
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7">
+          <div class="max-w-xl">
+            <span class="dashed-pill bg-white mb-4">🌍 global peer teaching • schoolhouse.world</span>
+            <h3 class="text-2xl sm:text-3xl font-bold lowercase mb-2.5">
+              teaching students across the globe (@archit)
+            </h3>
+            <p class="text-xs sm:text-sm text-[#404040] leading-relaxed mb-5">
+              Volunteering as a peer teacher on Schoolhouse.world, teaching Calculus, SAT Mathematics, and Computer Science to learners worldwide.
+            </p>
+            <a href="https://schoolhouse.world/u/archit" target="_blank" rel="noopener" class="btn-zine-black inline-flex items-center gap-2 px-5 py-2.5 text-xs lowercase">
+              <span>view teaching profile</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+            <div class="rounded-2xl bg-white border-2 border-black p-4 text-center shadow-[3px_3px_0px_#000]">
+              <div class="text-2xl sm:text-3xl font-bold count-up" data-target="150" data-suffix="+">0+</div>
+              <div class="text-[11px] font-bold text-[#525252] mt-1">hours</div>
+            </div>
+            <div class="rounded-2xl bg-white border-2 border-black p-4 text-center shadow-[3px_3px_0px_#000]">
+              <div class="text-2xl sm:text-3xl font-bold count-up" data-target="500" data-suffix="+">0+</div>
+              <div class="text-[11px] font-bold text-[#525252] mt-1">students</div>
+            </div>
+            <div class="rounded-2xl bg-white border-2 border-black p-4 text-center shadow-[3px_3px_0px_#000]">
+              <div class="text-2xl sm:text-3xl font-bold count-up" data-target="60" data-suffix="+">0+</div>
+              <div class="text-[11px] font-bold text-[#525252] mt-1">countries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stitched-divider"></div>
+
+    <!-- ==================== 06 / CONTACT ==================== -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="reveal-header mb-10">
+        <span class="dashed-pill mb-3">05 / direct contact • collaborate</span>
+        <h2 class="text-3xl sm:text-5xl font-bold lowercase tracking-tight mb-2">
+          get in <span class="font-hand text-4xl sm:text-6xl underline decoration-[#B4D4F7] decoration-4">touch</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#525252] max-w-2xl">
+          Reach out directly at <strong>architchoudhary099@gmail.com</strong> for research collaborations, software engineering projects, or teaching inquiries.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="zine-card zine-card-sky p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest">primary inbox</span>
+            <h3 class="text-2xl font-bold lowercase mt-1 mb-3">direct email</h3>
+            <p class="text-xs sm:text-sm font-bold bg-white border-2 border-black rounded-xl px-4 py-3 break-all mb-5">
+              architchoudhary099@gmail.com
+            </p>
+          </div>
+          <div class="space-y-2.5">
+            <button id="copy-email-btn" class="btn-zine-black w-full py-3 px-4 text-xs lowercase flex items-center justify-center gap-2">
+              <span>copy email address</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=architchoudhary099@gmail.com" target="_blank" rel="noopener" class="btn-zine-sky py-2.5 px-3 text-xs text-center lowercase">
+                gmail (web) ↗
+              </a>
+              <a href="mailto:architchoudhary099@gmail.com" class="btn-zine-sky py-2.5 px-3 text-xs text-center lowercase">
+                mail app ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="zine-card p-6 sm:p-8">
+          <span class="text-xs font-bold uppercase tracking-widest">quick note</span>
+          <h3 class="text-2xl font-bold lowercase mt-1 mb-4">send a message to archit</h3>
+          <form id="contact-form" class="space-y-4">
+            <div>
+              <label for="sender-name" class="block text-xs font-bold mb-1.5 lowercase">your name / organization</label>
+              <input id="sender-name" type="text" required placeholder="e.g. alex from mit ai lab" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-xs focus:outline-none focus:bg-[#e6f1fe] transition" />
+            </div>
+            <div>
+              <label for="sender-msg" class="block text-xs font-bold mb-1.5 lowercase">your message</label>
+              <textarea id="sender-msg" rows="3" required placeholder="let's collaborate on..." class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-xs focus:outline-none focus:bg-[#e6f1fe] transition"></textarea>
+            </div>
+            <button type="submit" class="btn-zine-sky w-full py-3 text-xs lowercase">
+              send email →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER (OLIVIA SIGNATURE PASTEL BAND) ==================== -->
+  <footer class="or-footer py-10 px-4 text-center">
+    <div class="flex justify-center items-center gap-5 mb-5 text-black">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=architchoudhary099@gmail.com" target="_blank" rel="noopener" aria-label="Email" class="hover:scale-110 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </a>
+      <a href="https://github.com/XPE-8" target="_blank" rel="noopener" aria-label="GitHub" class="hover:scale-110 transition">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+      </a>
+      <a href="https://www.instagram.com/archit.choudhary_/" target="_blank" rel="noopener" aria-label="Instagram" class="hover:scale-110 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://in.linkedin.com/in/archit-choudharyy099" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:scale-110 transition">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      </a>
+      <a href="https://www.credly.com/users/archit._.choudhary/edit/badges/credly" target="_blank" rel="noopener" aria-label="Credly" class="hover:scale-110 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+      </a>
+    </div>
+    <div class="text-xs font-bold lowercase space-x-4 mb-3">
+      <a href="#about" class="hover:underline">about</a>
+      <a href="#competitions" class="hover:underline">proofs</a>
+      <a href="#projects" class="hover:underline">projects</a>
+      <a href="#skills" class="hover:underline">teaching</a>
+      <a href="#contact" class="hover:underline">contact</a>
+    </div>
+    <div class="text-[11px] text-black/80">
+      © 2026 archit choudhary • handmade scrapbook portfolio
+    </div>
+  </footer>
+
+  <!-- ==================== QUICK-INSPECT ELI5 MODAL (WATERCOLOR PAPER) ==================== -->
+  <div id="eli5-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="eli5-title">
+    <div class="modal-panel watercolor-paper border-2 border-black rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-[8px_8px_0px_#000] relative max-h-[90vh] overflow-y-auto">
+      <button class="modal-close absolute top-4 right-4 w-8 h-8 rounded-full border border-black bg-white text-black hover:bg-black hover:text-white flex items-center justify-center font-bold transition">✕</button>
+      <span id="eli5-category" class="dashed-pill mb-3"></span>
+      <h3 id="eli5-title" class="font-hand text-3xl sm:text-4xl font-bold text-black mb-4"></h3>
+
+      <div class="rounded-xl bg-[#B4D4F7]/60 border-2 border-black p-4 mb-5">
+        <div class="text-[11px] font-bold uppercase tracking-wider mb-1">🎈 real-life analogy (eli5)</div>
+        <p id="eli5-analogy" class="text-xs sm:text-sm leading-relaxed"></p>
+      </div>
+
+      <div id="eli5-steps" class="space-y-3 mb-5"></div>
+      <div id="eli5-tags" class="flex flex-wrap gap-1.5 mb-6"></div>
+
+      <a id="eli5-link" href="#" target="_blank" rel="noopener" class="btn-zine-sky w-full py-3 text-xs lowercase flex items-center justify-center gap-2">
+        <span id="eli5-link-label">open source</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== PROOF CERTIFICATE MODAL ==================== -->
+  <div id="proof-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="proof-title">
+    <div class="modal-panel watercolor-paper border-2 border-black rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-[8px_8px_0px_#000] relative max-h-[90vh] overflow-y-auto">
+      <button class="modal-close absolute top-4 right-4 w-8 h-8 rounded-full border border-black bg-white text-black hover:bg-black hover:text-white flex items-center justify-center font-bold transition">✕</button>
+      <div id="proof-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== COMMAND PALETTE (⌘K) ==================== -->
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel bg-[#FFFDF8] border-2 border-black rounded-2xl max-w-lg w-full overflow-hidden shadow-[8px_8px_0px_#000]">
+      <div class="p-4 border-b-2 border-dashed border-black flex items-center gap-3 bg-[#B4D4F7]">
+        <span class="font-bold">⌘</span>
+        <input id="cmd-input" type="text" placeholder="search archit's room, projects, proofs..." class="w-full bg-transparent text-xs font-bold placeholder:text-black/60 focus:outline-none" />
+        <kbd class="text-[10px] px-2 py-0.5 rounded border border-black bg-white">ESC</kbd>
+      </div>
+      <div id="cmd-list" class="p-2 max-h-72 overflow-y-auto space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[300] px-4 py-2.5 rounded-full border-2 border-black bg-[#B4D4F7] text-black text-xs font-bold shadow-[4px_4px_0px_#000] translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    ✓ copied to clipboard!
+  </div>
+
+  <!-- GSAP & Lenis CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- App Scripts -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
